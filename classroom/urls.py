@@ -1,0 +1,71 @@
+from django.urls import path
+from classroom import views
+
+app_name = 'classroom'
+
+urlpatterns = [
+    # ============================================
+    # HOME & AUTHENTICATION
+    # ============================================
+    path('', views.index, name="index"),
+    path('signup/', views.SignUp, name="signup"),
+    path('signup/student/', views.StudentSignUp, name="student_signup"),
+    path('signup/teacher/', views.TeacherSignUp, name="teacher_signup"),
+    path('login/', views.user_login, name="login"),
+    path('logout/', views.user_logout, name="logout"),
+    
+    # ============================================
+    # DASHBOARDS (ADD THESE IF YOU CREATED THEM)
+    # ============================================
+    path('teacher/dashboard/', views.teacher_dashboard, name='teacher_dashboard'),
+    path('student/dashboard/', views.student_dashboard, name='student_dashboard'),
+    
+    # ============================================
+    # PROFILE VIEWS
+    # ============================================
+    path('student/<int:pk>/', views.StudentDetailView.as_view(), name="student_detail"),
+    path('teacher/<int:pk>/', views.TeacherDetailView.as_view(), name="teacher_detail"),
+    path('update/student/<int:pk>/', views.StudentUpdateView, name="student_update"),
+    path('update/teacher/<int:pk>/', views.TeacherUpdateView, name="teacher_update"),
+    
+    # ============================================
+    # STUDENTS & TEACHERS LISTS
+    # ============================================
+    path('students/', views.students_list, name="students_list"),
+    path('teachers/', views.teachers_list, name="teachers_list"),
+    path('teacher/class_students/', views.class_students_list, name="class_students_list"),  # FIXED: Changed from class_student_list to class_students_list
+    path('student/<int:pk>/add/', views.add_student.as_view(), name="add_student"),
+    path('student_added/', views.student_added, name="student_added"),
+    
+    # ============================================
+    # MARKS MANAGEMENT
+    # ============================================
+    path('student/<int:pk>/enter_marks/', views.add_marks, name="add_marks"),  # Changed name to match templates
+    path('student/<int:pk>/marks_list/', views.student_marks_list, name="student_marks_list"),
+    path('marks/<int:pk>/update/', views.update_marks, name="update_marks"),
+    path('student/<int:pk>/all_marks/', views.StudentAllMarksList.as_view(), name="student_allmarks_list"),  # Changed to match templates
+    
+    # ============================================
+    # MESSAGES & NOTICES
+    # ============================================
+    path('student/<int:pk>/message/', views.write_message, name="write_message"),
+    path('teacher/<int:pk>/messages_list/', views.messages_list, name="messages_list"),
+    path('teacher/write_notice/', views.add_notice, name="write_notice"),
+    path('student/<int:pk>/class_notice/', views.class_notice, name="class_notice"),
+    
+    # ============================================
+    # ASSIGNMENTS
+    # ============================================
+    path('upload_assignment/', views.upload_assignment, name="upload_assignment"),
+    path('class_assignment/', views.class_assignment, name="class_assignment"),
+    path('assignment_list/', views.assignment_list, name="assignment_list"),
+    path('update_assignment/<int:id>/', views.update_assignment, name="update_assignment"),
+    path('assignment_delete/<int:id>/', views.assignment_delete, name="assignment_delete"),
+    path('submit_assignment/<int:id>/', views.submit_assignment, name="submit_assignment"),
+    path('submit_list/', views.submit_list, name="submit_list"),
+    
+    # ============================================
+    # PASSWORD MANAGEMENT
+    # ============================================
+    path('change_password/', views.change_password, name="change_password"),
+]

@@ -1,0 +1,211 @@
+<!-- assignment_list.html (Teacher) -->
+{% extends 'classroom/base.html' %}
+
+{% block content %}
+<style>
+    .page-header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 40px var(--shadow);
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .page-title {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .assignment-list {
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    .assignment-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 10px 40px var(--shadow);
+        transition: all 0.3s ease;
+        border-left: 5px solid var(--primary);
+    }
+
+    .assignment-card:hover {
+        transform: translateX(5px);
+        box-shadow: 0 15px 50px var(--shadow);
+    }
+
+    .assignment-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 1.5rem;
+        gap: 1rem;
+    }
+
+    .assignment-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .assignment-meta {
+        display: flex;
+        gap: 1.5rem;
+        color: var(--gray);
+        font-size: 0.9rem;
+        flex-wrap: wrap;
+    }
+
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .student-count {
+        padding: 0.5rem 1rem;
+        background: #f0f9ff;
+        color: var(--primary);
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .assignment-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+    }
+
+    .btn-download {
+        background: var(--primary);
+        color: white;
+    }
+
+    .btn-download:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-edit {
+        background: var(--warning);
+        color: white;
+    }
+
+    .btn-edit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-delete {
+        background: var(--danger);
+        color: white;
+    }
+
+    .btn-delete:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+    }
+
+    .empty-icon {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 2rem;
+        background: var(--gradient-1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        color: white;
+    }
+</style>
+
+<div class="page-header">
+    <h1 class="page-title"><i class="fas fa-inbox"></i> Student Submissions</h1>
+    <p style="color: var(--gray);">Review submitted assignments</p>
+</div>
+
+{% if teacher.teacher_submit.all %}
+<div class="submission-list">
+    {% for submission in teacher.teacher_submit.all %}
+    <div class="submission-card">
+        <div class="submission-header">
+            <div class="student-avatar">
+                {% if submission.student.student_profile_pic %}
+                    <img src="{{ submission.student.student_profile_pic.url }}" alt="{{ submission.student.name }}">
+                {% else %}
+                    <i class="fas fa-user-graduate"></i>
+                {% endif %}
+            </div>
+            <div class="submission-meta">
+                <h3 class="student-name">{{ submission.student.name }}</h3>
+                <div class="assignment-name">
+                    <i class="fas fa-file-alt"></i>
+                    {{ submission.submitted_assignment.assignment_name }}
+                </div>
+            </div>
+        </div>
+        <div class="submission-time">
+            <i class="fas fa-clock"></i>
+            <span>Submitted on {{ submission.created_at|date:"M d, Y - h:i A" }}</span>
+        </div>
+        <div class="submission-actions">
+            <a href="{{ submission.submit.url }}" class="action-btn btn-download" download>
+                <i class="fas fa-download"></i> Download Submission
+            </a>
+            <a href="{% url 'classroom:enter_marks' submission.student.pk %}" class="action-btn btn-marks">
+                <i class="fas fa-chart-line"></i> Add Marks
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="content-card">
+    <div class="empty-state">
+        <div class="empty-icon">
+            <i class="fas fa-inbox"></i>
+        </div>
+        <h2 style="font-size: 1.8rem; font-weight: 700; color: var(--dark); margin-bottom: 1rem;">No Submissions Yet</h2>
+        <p style="color: var(--gray);">Students haven't submitted any assignments yet.</p>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

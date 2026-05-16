@@ -1,0 +1,139 @@
+{% extends "classroom/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+        <div class="col-md-6">
+            <div class="card glass-card text-center">
+                <div class="card-body p-5">
+                    <!-- Success Animation -->
+                    <div class="success-animation mb-4">
+                        <div class="checkmark-circle">
+                            <div class="background"></div>
+                            <div class="checkmark draw"></div>
+                        </div>
+                    </div>
+
+                    <!-- Success Message -->
+                    <h1 class="display-5 fw-bold gradient-text mb-3">
+                        Student Added Successfully!
+                    </h1>
+                    <p class="lead text-muted mb-4">
+                        The student has been added to your class.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a href="{% url 'classroom:class_students_list' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-users me-2"></i>View My Students
+                        </a>
+                        <a href="{% url 'classroom:students_list' %}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-user-plus me-2"></i>Add More Students
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Success Animation */
+.success-animation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.checkmark-circle {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    display: inline-block;
+    vertical-align: top;
+}
+
+.checkmark-circle .background {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: absolute;
+    animation: scaleAnimation 0.5s ease-in-out;
+}
+
+.checkmark-circle .checkmark {
+    border-radius: 5px;
+}
+
+.checkmark-circle .checkmark.draw:after {
+    animation-delay: 0.3s;
+    animation-duration: 0.5s;
+    animation-timing-function: ease;
+    animation-name: checkmark;
+    transform: scaleX(-1) rotate(135deg);
+    animation-fill-mode: forwards;
+}
+
+.checkmark-circle .checkmark:after {
+    opacity: 1;
+    height: 60px;
+    width: 30px;
+    transform-origin: left top;
+    border-right: 4px solid white;
+    border-top: 4px solid white;
+    content: '';
+    left: 30px;
+    top: 60px;
+    position: absolute;
+}
+
+@keyframes scaleAnimation {
+    0% {
+        transform: scale(0);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes checkmark {
+    0% {
+        height: 0;
+        width: 0;
+        opacity: 1;
+    }
+    20% {
+        height: 0;
+        width: 30px;
+        opacity: 1;
+    }
+    40% {
+        height: 60px;
+        width: 30px;
+        opacity: 1;
+    }
+    100% {
+        height: 60px;
+        width: 30px;
+        opacity: 1;
+    }
+}
+</style>
+{% endblock %}

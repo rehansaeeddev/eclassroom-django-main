@@ -1,0 +1,180 @@
+<!-- ============================= -->
+<!-- update_marks.html (Teacher) -->
+<!-- ============================= -->
+
+{% extends 'classroom/base.html' %}
+
+{% block content %}
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .form-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        padding: 3rem;
+        box-shadow: 0 20px 60px var(--shadow);
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+
+    .form-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1.5rem;
+        background: var(--gradient-1);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: white;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    .form-title {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--dark);
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--dark);
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.875rem 1.25rem;
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    }
+
+    .marks-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 1rem;
+        background: var(--gradient-1);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        margin-top: 1rem;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+
+    .success-message {
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .success-icon {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 1.5rem;
+        background: var(--gradient-1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: white;
+        animation: scaleIn 0.5s ease;
+    }
+
+    @keyframes scaleIn {
+        from { transform: scale(0); }
+        to { transform: scale(1); }
+    }
+</style>
+
+<div class="form-container">
+    <div class="form-card">
+        {% if marks_updated %}
+        <div class="success-message">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2 style="color: var(--dark); margin-bottom: 1rem; font-size: 1.8rem;">Marks Updated!</h2>
+            <p style="color: var(--gray); margin-bottom: 2rem;">The marks have been updated successfully.</p>
+            <a href="{% url 'classroom:submit_list' %}" class="btn btn-primary">
+                <i class="fas fa-list"></i> Back to Submissions
+            </a>
+        </div>
+        {% else %}
+        <div class="form-header">
+            <div class="form-icon">
+                <i class="fas fa-edit"></i>
+            </div>
+            <h1 class="form-title">Update Marks</h1>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label class="form-label" for="{{ form.subject_name.id_for_label }}">
+                    <i class="fas fa-book"></i> Subject Name
+                </label>
+                {{ form.subject_name }}
+            </div>
+
+            <div class="marks-grid">
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.marks_obtained.id_for_label }}">
+                        <i class="fas fa-trophy"></i> Marks Obtained
+                    </label>
+                    {{ form.marks_obtained }}
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.maximum_marks.id_for_label }}">
+                        <i class="fas fa-certificate"></i> Maximum Marks
+                    </label>
+                    {{ form.maximum_marks }}
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-save"></i> Update Marks
+            </button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

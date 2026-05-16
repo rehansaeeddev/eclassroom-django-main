@@ -1,0 +1,149 @@
+{% extends "classroom/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Page Header -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold gradient-text mb-3">
+                    <i class="fas fa-bell me-3"></i>Class Notices
+                </h1>
+                <p class="lead text-muted">Important announcements from your teachers</p>
+            </div>
+
+            <!-- Notices List -->
+            {% if student.class_notice.all %}
+                <div class="row g-4">
+                    {% for notice in student.class_notice.all %}
+                    <div class="col-12">
+                        <div class="card glass-card notice-card">
+                            <div class="card-body">
+                                <!-- Teacher Info -->
+                                <div class="d-flex align-items-start mb-3">
+                                    <div class="teacher-avatar me-3">
+                                        {% if notice.teacher.teacher_profile_pic %}
+                                            <img src="{{ notice.teacher.teacher_profile_pic.url }}" 
+                                                 alt="{{ notice.teacher.name }}" 
+                                                 class="rounded-circle"
+                                                 style="width: 50px; height: 50px; object-fit: cover;">
+                                        {% else %}
+                                            <div class="rounded-circle bg-gradient-primary d-flex align-items-center justify-content-center"
+                                                 style="width: 50px; height: 50px;">
+                                                <i class="fas fa-chalkboard-teacher text-white"></i>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h5 class="mb-1">{{ notice.teacher.name }}</h5>
+                                                <p class="text-muted small mb-0">
+                                                    <i class="fas fa-book-open me-2"></i>{{ notice.teacher.subject_name }}
+                                                </p>
+                                            </div>
+                                            <span class="badge bg-primary">
+                                                <i class="far fa-clock me-1"></i>{{ notice.created_at|date:"M d, Y" }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Notice Content -->
+                                <div class="notice-content">
+                                    <div class="message-box">
+                                        {{ notice.message_html|safe }}
+                                    </div>
+                                </div>
+
+                                <!-- Footer -->
+                                <div class="notice-footer mt-3 pt-3 border-top">
+                                    <small class="text-muted">
+                                        <i class="far fa-calendar-alt me-2"></i>Posted: {{ notice.created_at|date:"F d, Y - h:i A" }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <!-- Empty State -->
+                <div class="text-center py-5">
+                    <div class="empty-state">
+                        <i class="far fa-bell-slash"></i>
+                        <h3>No Notices Yet</h3>
+                        <p>You don't have any notices from your teachers.</p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.notice-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.message-box {
+    background: #f8f9fa;
+    border-left: 4px solid #667eea;
+    padding: 1rem;
+    border-radius: 8px;
+    line-height: 1.8;
+}
+
+.message-box p {
+    margin-bottom: 0.5rem;
+}
+
+.message-box p:last-child {
+    margin-bottom: 0;
+}
+
+.notice-footer {
+    background: rgba(102, 126, 234, 0.05);
+    margin: 0 -1.5rem -1.5rem;
+    padding: 1rem 1.5rem !important;
+    border-radius: 0 0 15px 15px;
+}
+
+.empty-state i {
+    font-size: 5rem;
+    color: #e0e0e0;
+    margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    color: #999;
+}
+</style>
+{% endblock %}

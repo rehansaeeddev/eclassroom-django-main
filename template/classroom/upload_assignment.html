@@ -1,0 +1,223 @@
+{% extends "classroom/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Page Header -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold gradient-text mb-3">
+                    <i class="fas fa-cloud-upload-alt me-3"></i>Upload Assignment
+                </h1>
+                <p class="lead text-muted">Share assignments with your students</p>
+            </div>
+
+            {% if assignment_uploaded %}
+                <!-- Success Message -->
+                <div class="alert alert-success alert-dismissible fade show glass-card" role="alert">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-check-circle me-3 fs-3"></i>
+                        <div>
+                            <h5 class="alert-heading mb-1">Assignment Uploaded Successfully!</h5>
+                            <p class="mb-0">Your assignment has been shared with all students.</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endif %}
+
+            <!-- Upload Form -->
+            <div class="card glass-card">
+                <div class="card-body p-4">
+                    <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                        {% csrf_token %}
+
+                        <!-- Assignment Name -->
+                        <div class="mb-4">
+                            <label for="{{ form.assignment_name.id_for_label }}" class="form-label">
+                                <i class="fas fa-heading me-2"></i>Assignment Name
+                            </label>
+                            {{ form.assignment_name }}
+                            {% if form.assignment_name.errors %}
+                                <div class="text-danger small mt-1">{{ form.assignment_name.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- File Upload -->
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-file-upload me-2"></i>Assignment File
+                            </label>
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-content">
+                                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                    <h5>Drag & Drop your file here</h5>
+                                    <p class="text-muted">or click to browse</p>
+                                    <input type="file" 
+                                           id="{{ form.assignment.id_for_label }}" 
+                                           name="assignment"
+                                           class="d-none"
+                                           accept=".pdf,.doc,.docx,.txt,.zip">
+                                    <button type="button" class="btn btn-outline-primary mt-2" onclick="document.getElementById('{{ form.assignment.id_for_label }}').click()">
+                                        <i class="fas fa-folder-open me-2"></i>Browse Files
+                                    </button>
+                                </div>
+                                <div class="file-info d-none" id="fileInfo">
+                                    <i class="fas fa-file-alt me-2"></i>
+                                    <span id="fileName"></span>
+                                    <button type="button" class="btn btn-sm btn-danger ms-2" onclick="removeFile()">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            {% if form.assignment.errors %}
+                                <div class="text-danger small mt-1">{{ form.assignment.errors }}</div>
+                            {% endif %}
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Accepted formats: PDF, DOC, DOCX, TXT, ZIP (Max 10MB)
+                            </small>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg flex-grow-1">
+                                <i class="fas fa-upload me-2"></i>Upload Assignment
+                            </button>
+                            <a href="{% url 'classroom:assignment_list' %}" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-list me-2"></i>View All
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    outline: none;
+}
+
+.upload-area {
+    border: 3px dashed #d0d0d0;
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+.upload-area:hover {
+    border-color: #667eea;
+    background: #f0f4ff;
+}
+
+.upload-area.dragover {
+    border-color: #667eea;
+    background: #e8eeff;
+}
+
+.upload-icon {
+    font-size: 4rem;
+    color: #667eea;
+    margin-bottom: 1rem;
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: #e8f5e9;
+    border-radius: 8px;
+}
+
+.file-info i {
+    color: #4caf50;
+    font-size: 1.5rem;
+}
+</style>
+
+<script>
+const uploadArea = document.getElementById('uploadArea');
+const fileInput = document.getElementById('{{ form.assignment.id_for_label }}');
+const fileInfo = document.getElementById('fileInfo');
+const fileName = document.getElementById('fileName');
+const uploadContent = document.querySelector('.upload-content');
+
+// Drag and drop events
+uploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadArea.classList.add('dragover');
+});
+
+uploadArea.addEventListener('dragleave', () => {
+    uploadArea.classList.remove('dragover');
+});
+
+uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+        fileInput.files = files;
+        displayFileName(files[0].name);
+    }
+});
+
+// File input change
+fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length > 0) {
+        displayFileName(e.target.files[0].name);
+    }
+});
+
+function displayFileName(name) {
+    fileName.textContent = name;
+    uploadContent.classList.add('d-none');
+    fileInfo.classList.remove('d-none');
+}
+
+function removeFile() {
+    fileInput.value = '';
+    uploadContent.classList.remove('d-none');
+    fileInfo.classList.add('d-none');
+}
+</script>
+{% endblock %}

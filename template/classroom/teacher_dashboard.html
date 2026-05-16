@@ -1,0 +1,550 @@
+{% extends "classroom/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <!-- Welcome Section -->
+        <div class="col-12 mb-4">
+            <div class="card glass-card welcome-card">
+                <div class="card-body d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                        {% if teacher.teacher_profile_pic %}
+                            <img src="{{ teacher.teacher_profile_pic.url }}" 
+                                 alt="{{ teacher.name }}" 
+                                 class="profile-avatar me-3">
+                        {% else %}
+                            <div class="profile-avatar bg-gradient-primary d-flex align-items-center justify-content-center me-3">
+                                <i class="fas fa-chalkboard-teacher text-white fs-2"></i>
+                            </div>
+                        {% endif %}
+                        <div>
+                            <h2 class="mb-1">Welcome back, {{ teacher.name }}! 👋</h2>
+                            <p class="text-muted mb-0">
+                                <i class="fas fa-book me-2"></i>{{ teacher.subject_name }}
+                            </p>
+                        </div>
+                    </div>
+                    <a href="{% url 'classroom:teacher_update' teacher.pk %}" class="btn btn-outline-primary">
+                        <i class="fas fa-edit me-2"></i>Edit Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card stat-students">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1">Total Students</p>
+                            <h2 class="mb-0">{{ teacher.class_teacher.count }}</h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <a href="{% url 'classroom:class_students_list' %}" class="text-decoration-none">
+                            View All <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card stat-assignments">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1">Assignments</p>
+                            <h2 class="mb-0">{{ teacher.teacher_assignment.count }}</h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <a href="{% url 'classroom:assignment_list' %}" class="text-decoration-none">
+                            Manage <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card stat-submissions">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1">Submissions</p>
+                            <h2 class="mb-0">{{ teacher.teacher_submit.count }}</h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <a href="{% url 'classroom:submit_list' %}" class="text-decoration-none">
+                            Review <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card glass-card stat-card stat-messages">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1">Messages</p>
+                            <h2 class="mb-0">{{ teacher.messages.count }}</h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <a href="{% url 'classroom:messages_list' teacher.pk %}" class="text-decoration-none">
+                            Read <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="col-lg-8 mb-4">
+            <div class="card glass-card">
+                <div class="card-header bg-transparent border-0">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bolt me-2 text-warning"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <a href="{% url 'classroom:upload_assignment' %}" class="quick-action-card">
+                                <div class="icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <h6>Upload Assignment</h6>
+                                <p>Share new assignments</p>
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="{% url 'classroom:add_notice' %}" class="quick-action-card">
+                                <div class="icon">
+                                    <i class="fas fa-bullhorn"></i>
+                                </div>
+                                <h6>Send Notice</h6>
+                                <p>Notify your class</p>
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="{% url 'classroom:students_list' %}" class="quick-action-card">
+                                <div class="icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <h6>Add Students</h6>
+                                <p>Expand your class</p>
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="{% url 'classroom:submit_list' %}" class="quick-action-card">
+                                <div class="icon">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                                <h6>Review Submissions</h6>
+                                <p>Check student work</p>
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="{% url 'classroom:class_students_list' %}" class="quick-action-card">
+                                <div class="icon">
+                                    <i class="fas fa-clipboard-list"></i>
+                                </div>
+                                <h6>Add Marks</h6>
+                                <p>Grade your students</p>
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="{% url 'classroom:change_password' %}" class="quick-action-card">
+                                <div class="icon">
+                                    <i class="fas fa-key"></i>
+                                </div>
+                                <h6>Change Password</h6>
+                                <p>Update security</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Messages -->
+        <div class="col-lg-4 mb-4">
+            <div class="card glass-card">
+                <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-envelope me-2 text-info"></i>Recent Messages
+                    </h5>
+                    <a href="{% url 'classroom:messages_list' teacher.pk %}" class="btn btn-sm btn-outline-primary">
+                        View All
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if teacher.messages.all %}
+                        <div class="message-list">
+                            {% for message in teacher.messages.all|slice:":5" %}
+                            <div class="message-item">
+                                <div class="d-flex align-items-start">
+                                    {% if message.student.student_profile_pic %}
+                                        <img src="{{ message.student.student_profile_pic.url }}" 
+                                             alt="{{ message.student.name }}" 
+                                             class="message-avatar">
+                                    {% else %}
+                                        <div class="message-avatar bg-gradient-primary d-flex align-items-center justify-content-center">
+                                            <i class="fas fa-user text-white"></i>
+                                        </div>
+                                    {% endif %}
+                                    <div class="flex-grow-1 ms-2">
+                                        <h6 class="mb-0">{{ message.student.name }}</h6>
+                                        <p class="text-muted small mb-1">{{ message.message|truncatewords:10 }}</p>
+                                        <small class="text-muted">
+                                            <i class="far fa-clock me-1"></i>{{ message.created_at|timesince }} ago
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="far fa-envelope-open text-muted" style="font-size: 3rem;"></i>
+                            <p class="text-muted mt-2">No messages yet</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Students -->
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card">
+                <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-users me-2 text-success"></i>Recent Students
+                    </h5>
+                    <a href="{% url 'classroom:class_students_list' %}" class="btn btn-sm btn-outline-primary">
+                        View All
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if teacher.class_teacher.all %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Roll No</th>
+                                        <th>Contact</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for enrollment in teacher.class_teacher.all|slice:":5" %}
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                {% if enrollment.student.student_profile_pic %}
+                                                    <img src="{{ enrollment.student.student_profile_pic.url }}" 
+                                                         alt="{{ enrollment.student.name }}"
+                                                         class="table-avatar me-2">
+                                                {% else %}
+                                                    <div class="table-avatar bg-gradient-primary d-flex align-items-center justify-content-center me-2">
+                                                        <i class="fas fa-user text-white"></i>
+                                                    </div>
+                                                {% endif %}
+                                                {{ enrollment.student.name }}
+                                            </div>
+                                        </td>
+                                        <td>{{ enrollment.student.roll_no }}</td>
+                                        <td>{{ enrollment.student.phone }}</td>
+                                        <td>
+                                            <a href="{% url 'classroom:student_detail' enrollment.student.pk %}" 
+                                               class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-user-friends text-muted" style="font-size: 3rem;"></i>
+                            <p class="text-muted mt-2">No students enrolled yet</p>
+                            <a href="{% url 'classroom:students_list' %}" class="btn btn-primary mt-2">
+                                <i class="fas fa-user-plus me-2"></i>Add Students
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Assignments -->
+        <div class="col-lg-6 mb-4">
+            <div class="card glass-card">
+                <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-file-alt me-2 text-primary"></i>Recent Assignments
+                    </h5>
+                    <a href="{% url 'classroom:assignment_list' %}" class="btn btn-sm btn-outline-primary">
+                        View All
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if teacher.teacher_assignment.all %}
+                        <div class="assignment-list">
+                            {% for assignment in teacher.teacher_assignment.all|slice:":5" %}
+                            <div class="assignment-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">
+                                            <i class="fas fa-file-alt me-2 text-primary"></i>
+                                            {{ assignment.assignment_name }}
+                                        </h6>
+                                        <small class="text-muted">
+                                            <i class="far fa-clock me-1"></i>{{ assignment.created_at|date:"M d, Y" }}
+                                        </small>
+                                    </div>
+                                    <div class="btn-group">
+                                        <a href="{{ assignment.assignment.url }}" 
+                                           target="_blank"
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-download"></i>
+                                        </a>
+                                        <a href="{% url 'classroom:update_assignment' assignment.id %}" 
+                                           class="btn btn-sm btn-outline-secondary">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-file-upload text-muted" style="font-size: 3rem;"></i>
+                            <p class="text-muted mt-2">No assignments uploaded yet</p>
+                            <a href="{% url 'classroom:upload_assignment' %}" class="btn btn-primary mt-2">
+                                <i class="fas fa-cloud-upload-alt me-2"></i>Upload Assignment
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.welcome-card {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+}
+
+.profile-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+}
+
+.stat-students::before {
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+}
+
+.stat-assignments::before {
+    background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+}
+
+.stat-submissions::before {
+    background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.stat-messages::before {
+    background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.stat-students .stat-icon {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+    color: #667eea;
+}
+
+.stat-assignments .stat-icon {
+    background: linear-gradient(135deg, rgba(240, 147, 251, 0.2) 0%, rgba(245, 87, 108, 0.2) 100%);
+    color: #f5576c;
+}
+
+.stat-submissions .stat-icon {
+    background: linear-gradient(135deg, rgba(79, 172, 254, 0.2) 0%, rgba(0, 242, 254, 0.2) 100%);
+    color: #4facfe;
+}
+
+.stat-messages .stat-icon {
+    background: linear-gradient(135deg, rgba(67, 233, 123, 0.2) 0%, rgba(56, 249, 215, 0.2) 100%);
+    color: #43e97b;
+}
+
+.quick-action-card {
+    display: block;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: #f8f9fa;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.quick-action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+}
+
+.quick-action-card .icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.quick-action-card h6 {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+.quick-action-card p {
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+.message-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.message-item:last-child {
+    border-bottom: none;
+}
+
+.message-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.table-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.assignment-item {
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+}
+
+.assignment-item:last-child {
+    margin-bottom: 0;
+}
+
+.message-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.assignment-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* Scrollbar Styling */
+.message-list::-webkit-scrollbar,
+.assignment-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.message-list::-webkit-scrollbar-track,
+.assignment-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.message-list::-webkit-scrollbar-thumb,
+.assignment-list::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+</style>
+{% endblock %}

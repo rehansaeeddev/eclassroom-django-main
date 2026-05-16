@@ -1,0 +1,131 @@
+{% extends "classroom/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Page Header -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold gradient-text mb-3">
+                    <i class="fas fa-file-upload me-3"></i>Student Submissions
+                </h1>
+                <p class="lead text-muted">Review all assignments submitted by your students</p>
+            </div>
+
+            <!-- Submissions List -->
+            {% if teacher.teacher_submit.all %}
+                <div class="row g-4">
+                    {% for submission in teacher.teacher_submit.all %}
+                    <div class="col-md-6">
+                        <div class="card glass-card h-100">
+                            <div class="card-body">
+                                <!-- Student Info -->
+                                <div class="d-flex align-items-center mb-3">
+                                    {% if submission.student.student_profile_pic %}
+                                        <img src="{{ submission.student.student_profile_pic.url }}" 
+                                             alt="{{ submission.student.name }}" 
+                                             class="rounded-circle me-3"
+                                             style="width: 50px; height: 50px; object-fit: cover;">
+                                    {% else %}
+                                        <div class="rounded-circle bg-gradient-primary d-flex align-items-center justify-content-center me-3"
+                                             style="width: 50px; height: 50px;">
+                                            <i class="fas fa-user text-white"></i>
+                                        </div>
+                                    {% endif %}
+                                    <div>
+                                        <h5 class="mb-0">{{ submission.student.name }}</h5>
+                                        <small class="text-muted">Roll No: {{ submission.student.roll_no }}</small>
+                                    </div>
+                                </div>
+
+                                <!-- Assignment Info -->
+                                <div class="mb-3">
+                                    <h6 class="text-primary mb-2">
+                                        <i class="fas fa-book me-2"></i>{{ submission.submitted_assignment.assignment_name }}
+                                    </h6>
+                                    <p class="text-muted small mb-2">
+                                        <i class="far fa-calendar-alt me-2"></i>Submitted: {{ submission.created_at|date:"M d, Y - h:i A" }}
+                                    </p>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <a href="{{ submission.submit.url }}" 
+                                       target="_blank" 
+                                       class="btn btn-sm btn-primary">
+                                        <i class="fas fa-download me-2"></i>Download
+                                    </a>
+                                    <a href="{% url 'classroom:student_marks_list' submission.student.pk %}" 
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-chart-line me-2"></i>View Marks
+                                    </a>
+                                    <a href="{% url 'classroom:add_marks' submission.student.pk %}" 
+                                       class="btn btn-sm btn-success">
+                                        <i class="fas fa-plus me-2"></i>Add Marks
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <!-- Empty State -->
+                <div class="text-center py-5">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>No Submissions Yet</h3>
+                        <p>Students haven't submitted any assignments yet.</p>
+                        <a href="{% url 'classroom:upload_assignment' %}" class="btn btn-primary mt-3">
+                            <i class="fas fa-plus me-2"></i>Upload Assignment
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.empty-state i {
+    font-size: 5rem;
+    color: #e0e0e0;
+    margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    color: #999;
+}
+</style>
+{% endblock %}

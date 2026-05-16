@@ -1,0 +1,278 @@
+{% extends 'classroom/base.html' %}
+
+{% block content %}
+<style>
+    .signup-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem 0;
+    }
+
+    .page-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 1rem;
+        color: white;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .page-subtitle {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 3rem;
+        font-size: 1.1rem;
+    }
+
+    .role-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+
+    .role-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        padding: 3rem 2rem;
+        text-align: center;
+        transition: all 0.4s ease;
+        border: 2px solid transparent;
+        cursor: pointer;
+        text-decoration: none;
+        display: block;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .role-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: var(--gradient-1);
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+    }
+
+    .role-card:nth-child(2)::before {
+        background: var(--gradient-2);
+    }
+
+    .role-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--primary);
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+    }
+
+    .role-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .role-icon {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 1.5rem;
+        background: var(--gradient-1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: white;
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    .role-card:nth-child(2) .role-icon {
+        background: var(--gradient-2);
+    }
+
+    .role-card:hover .role-icon {
+        transform: scale(1.1) rotate(5deg);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+    }
+
+    .role-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--dark);
+    }
+
+    .role-description {
+        color: var(--gray);
+        line-height: 1.8;
+        margin-bottom: 2rem;
+    }
+
+    .role-features {
+        list-style: none;
+        text-align: left;
+        margin-bottom: 2rem;
+    }
+
+    .role-features li {
+        padding: 0.75rem 0;
+        color: var(--dark);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .role-features li i {
+        color: var(--success);
+        font-size: 1.1rem;
+    }
+
+    .role-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 2rem;
+        background: var(--gradient-1);
+        color: white;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .role-card:nth-child(2) .role-btn {
+        background: var(--gradient-2);
+    }
+
+    .role-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .or-divider {
+        text-align: center;
+        margin: 2rem 0;
+        position: relative;
+    }
+
+    .or-divider::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    .or-text {
+        position: relative;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 0 1rem;
+        color: white;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 2rem;
+        color: white;
+        font-size: 1.1rem;
+    }
+
+    .login-link a {
+        color: white;
+        font-weight: 700;
+        text-decoration: underline;
+        transition: opacity 0.3s ease;
+    }
+
+    .login-link a:hover {
+        opacity: 0.8;
+    }
+
+    @media (max-width: 768px) {
+        .role-cards {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="signup-container">
+    <h1 class="page-title">Join ClassHub</h1>
+    <p class="page-subtitle">Choose your role to get started</p>
+
+    <div class="role-cards">
+        <!-- Teacher Card -->
+        <div class="role-card">
+            <div class="role-icon">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <h2 class="role-title">I'm a Teacher</h2>
+            <p class="role-description">
+                Create and manage your classroom, upload assignments, and track student progress.
+            </p>
+            <ul class="role-features">
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Manage multiple classes</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Upload & grade assignments</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Send class notices</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Track student performance</span>
+                </li>
+            </ul>
+            <a href="{% url 'classroom:teacher_signup' %}" class="role-btn">
+                <i class="fas fa-arrow-right"></i> Continue as Teacher
+            </a>
+        </div>
+
+        <!-- Student Card -->
+        <div class="role-card">
+            <div class="role-icon">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+            <h2 class="role-title">I'm a Student</h2>
+            <p class="role-description">
+                Access your courses, submit assignments, and stay connected with your teachers.
+            </p>
+            <ul class="role-features">
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>View all assignments</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Submit work online</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Check your grades</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Message your teachers</span>
+                </li>
+            </ul>
+            <a href="{% url 'classroom:student_signup' %}" class="role-btn">
+                <i class="fas fa-arrow-right"></i> Continue as Student
+            </a>
+        </div>
+    </div>
+
+    <div class="login-link">
+        Already have an account? 
+        <a href="{% url 'classroom:login' %}">Log in here</a>
+    </div>
+</div>
+{% endblock %}
